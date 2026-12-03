@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Module 1 - Student Registration, Login, Profile",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/students/register",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "register"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Priya Lakshmi\",\n  \"email\": \"priya@example.com\",\n  \"mobileNumber\": \"9876543210\",\n  \"password\": \"Learn@2026\",\n  \"confirmPassword\": \"Learn@2026\",\n  \"age\": 16,\n  \"location\": \"Tambaram, Chennai\",\n  \"educationalQualification\": \"Secondary (Classes 9-10)\",\n  \"preferredSubjects\": [\n    \"Mathematics\",\n    \"Science\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/auth/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"priya@example.com\",\n  \"password\": \"Learn@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Get my profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/students/me",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "me"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Update my profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/students/me",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "me"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Priya Lakshmi\",\n  \"mobileNumber\": \"9876543211\",\n  \"age\": 17,\n  \"location\": \"Adyar, Chennai\",\n  \"educationalQualification\": \"Higher secondary (Classes 11-12)\",\n  \"preferredSubjects\": [\n    \"Mathematics\",\n    \"English\",\n    \"Computer Basics\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Change password",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/students/me/password",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "me",
+            "password"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"Learn@2026\",\n  \"newPassword\": \"Study#2027\",\n  \"confirmNewPassword\": \"Study#2027\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Login with wrong password (expect 401)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/auth/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"priya@example.com\",\n  \"password\": \"wrong\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Logout",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/auth/logout",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "logout"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Get profile after logout (expect 401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/students/me",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "me"
+          ]
+        }
+      }
+    }
+  ]
+}
